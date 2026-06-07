@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:CollectionViewTest"
+             BindingContext="{local:MainViewModel}"
+             x:DataType="local:MainViewModel"
+             x:Class="CollectionViewTest.MainPage">
+
+    <Grid
+            ColumnDefinitions="*"
+            RowDefinitions="auto, auto, *"
+            Padding="30,0"
+            RowSpacing="5">
+        <CollectionView Grid.Row="2" Margin="2"
+                        ItemsSource="{Binding People}"
+                        Scrolled="OnCollectionViewScrolled">
+            <CollectionView.Header>
+                <Rectangle HeightRequest="2" BackgroundColor="Black"/>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Person">
+                    <VerticalStackLayout HeightRequest="60">
+                            <!--#region Actual Person Layout -->
+                            <Grid ColumnDefinitions="auto,auto" ColumnSpacing="5" VerticalOptions="Center" Margin="10,0,0,0">
+                                <Label Grid.Column="0" Text="{Binding FirstName}" FontSize="36"/>
+                                <Label Grid.Column="1" Text="{Binding LastName}" FontSize="36"/>
+                            </Grid>
+                            <!--#endregion-->
+                        <Rectangle HeightRequest="2" BackgroundColor="Black"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <!--#region Scroll Up/Down-->
+        <local:ScrollButton Grid.Row="2"
+            IsVisible="{Binding IsSwipeUpAllowed}"
+            VerticalOptions="End"/>
+        <!--#endregion-->
+    </Grid>
+
+</ContentPage>

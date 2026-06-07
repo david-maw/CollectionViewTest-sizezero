@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:CollectionViewTest"
+             HorizontalOptions="Center"
+             VerticalOptions="Start"
+             x:Name="scrollButton"
+             x:DataType="controls:ScrollButton"
+             x:Class="CollectionViewTest.ScrollButton">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <toolkit:BoolToObjectConverter
+                x:Key="UpDownTextConverter"
+                FalseObject="Down"
+                TrueObject="Up"/>
+            <toolkit:BoolToObjectConverter
+                x:Key="StartEndTextConverter"
+                FalseObject="Start"
+                TrueObject="End"/>
+            <Color x:Key="TransparentWhite">#00FFFFFF</Color>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <Border
+        x:Name="border"
+        HorizontalOptions="Center"
+        VerticalOptions="Start"
+        StrokeShape="Ellipse"
+        StrokeThickness="0"
+        Padding="20">
+        <Border.Background>
+            <RadialGradientBrush>
+                <GradientStop Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}" Offset="0.4" />
+                <GradientStop Color="{AppThemeBinding Light={StaticResource TransparentWhite}, Dark=Transparent}" Offset="1.0" />
+            </RadialGradientBrush>
+        </Border.Background>
+        <Label x:Name="label"
+               Text="X"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               FontSize="70"
+               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"/>
+        <Border.Behaviors>
+            <toolkit:TouchBehavior
+                Command="{Binding PressCommand, Source={x:Reference scrollButton}}"
+                CommandParameter="{Binding Down, Converter={StaticResource UpDownTextConverter}, Source={x:Reference scrollButton}}"
+                LongPressCommand="{Binding LongPressCommand, Source={x:Reference scrollButton}}"
+                LongPressCommandParameter="{Binding Down, Converter={StaticResource StartEndTextConverter}, Source={x:Reference scrollButton}}"/>
+        </Border.Behaviors>
+    </Border>
+</ContentView>
